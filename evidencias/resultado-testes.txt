@@ -1,3 +1,4 @@
+
 > sigae-web@1.5.0 test
 > node --test tests/*.test.js
 
@@ -5,247 +6,247 @@ TAP version 13
 # Subtest: CSV preserva acentos, aspas e impede fórmulas de texto
 ok 1 - CSV preserva acentos, aspas e impede fórmulas de texto
   ---
-  duration_ms: 0.923538
+  duration_ms: 1.761079
   type: 'test'
   ...
 # Subtest: HashTable insere, busca, atualiza e remove
 ok 2 - HashTable insere, busca, atualiza e remove
   ---
-  duration_ms: 1.536173
+  duration_ms: 1.409929
   type: 'test'
   ...
 # Subtest: HashTable resolve colisões por encadeamento e redimensiona
 ok 3 - HashTable resolve colisões por encadeamento e redimensiona
   ---
-  duration_ms: 3.636708
+  duration_ms: 2.77482
   type: 'test'
   ...
 # Subtest: Árvore AVL preserva ordem, balanceia e remove nós com 0, 1 e 2 filhos
 ok 4 - Árvore AVL preserva ordem, balanceia e remove nós com 0, 1 e 2 filhos
   ---
-  duration_ms: 1.258808
+  duration_ms: 1.597665
   type: 'test'
   ...
 # Subtest: Árvore AVL localiza nó por ID em índice auxiliar
 ok 5 - Árvore AVL localiza nó por ID em índice auxiliar
   ---
-  duration_ms: 0.738273
+  duration_ms: 0.224311
   type: 'test'
   ...
 # Subtest: Heap organiza pacientes por risco, chegada e ID
 ok 6 - Heap organiza pacientes por risco, chegada e ID
   ---
-  duration_ms: 0.701437
+  duration_ms: 0.577982
   type: 'test'
   ...
 # Subtest: Heap atualiza e remove item por ID mantendo posições
 ok 7 - Heap atualiza e remove item por ID mantendo posições
   ---
-  duration_ms: 0.542418
+  duration_ms: 0.322521
   type: 'test'
   ...
 # Subtest: Heap rejeita IDs duplicados
 ok 8 - Heap rejeita IDs duplicados
   ---
-  duration_ms: 0.59138
+  duration_ms: 0.658017
   type: 'test'
   ...
 # Subtest: Heap de médicos desempata por carga, tempo sem atribuição e ID
 ok 9 - Heap de médicos desempata por carga, tempo sem atribuição e ID
   ---
-  duration_ms: 0.518711
+  duration_ms: 0.255619
   type: 'test'
   ...
 # Subtest: Cadastro cria IDs automáticos e valida nome/risco
 ok 10 - Cadastro cria IDs automáticos e valida nome/risco
   ---
-  duration_ms: 2.334782
+  duration_ms: 2.238885
   type: 'test'
   ...
 # Subtest: Paciente prioritário é chamado antes do mais antigo
 ok 11 - Paciente prioritário é chamado antes do mais antigo
   ---
-  duration_ms: 0.642262
+  duration_ms: 0.9124
   type: 'test'
   ...
 # Subtest: Empate de risco respeita horário de chegada e depois menor ID
 ok 12 - Empate de risco respeita horário de chegada e depois menor ID
   ---
-  duration_ms: 0.186371
+  duration_ms: 0.295231
   type: 'test'
   ...
 # Subtest: Sem médico disponível, paciente continua aguardando
 ok 13 - Sem médico disponível, paciente continua aguardando
   ---
-  duration_ms: 0.281959
+  duration_ms: 0.246861
   type: 'test'
   ...
 # Subtest: Médico ocupado não recebe dois atendimentos simultâneos
 ok 14 - Médico ocupado não recebe dois atendimentos simultâneos
   ---
-  duration_ms: 1.479471
+  duration_ms: 1.446865
   type: 'test'
   ...
 # Subtest: Dois médicos permitem atendimentos simultâneos em profissionais diferentes
 ok 15 - Dois médicos permitem atendimentos simultâneos em profissionais diferentes
   ---
-  duration_ms: 0.418548
+  duration_ms: 0.392153
   type: 'test'
   ...
 # Subtest: Conclusão incrementa contador; cancelamento não incrementa
 ok 16 - Conclusão incrementa contador; cancelamento não incrementa
   ---
-  duration_ms: 0.358925
+  duration_ms: 0.439983
   type: 'test'
   ...
 # Subtest: Reclassificação muda prioridade sem duplicar registro
 ok 17 - Reclassificação muda prioridade sem duplicar registro
   ---
-  duration_ms: 0.238147
+  duration_ms: 0.278177
   type: 'test'
   ...
 # Subtest: Não permite reclassificar paciente que já foi chamado
 ok 18 - Não permite reclassificar paciente que já foi chamado
   ---
-  duration_ms: 0.393288
+  duration_ms: 0.438249
   type: 'test'
   ...
 # Subtest: Não permite alterar disponibilidade durante consulta
 ok 19 - Não permite alterar disponibilidade durante consulta
   ---
-  duration_ms: 0.466501
+  duration_ms: 0.607037
   type: 'test'
   ...
 # Subtest: Médico indisponível não é selecionado e pode voltar a ficar disponível
 ok 20 - Médico indisponível não é selecionado e pode voltar a ficar disponível
   ---
-  duration_ms: 0.298556
+  duration_ms: 0.362911
   type: 'test'
   ...
 # Subtest: Distribuição seleciona médico com menor número de consultas concluídas
 ok 21 - Distribuição seleciona médico com menor número de consultas concluídas
   ---
-  duration_ms: 0.140492
+  duration_ms: 0.165602
   type: 'test'
   ...
 # Subtest: Empate de carga escolhe médico há mais tempo sem receber paciente
 ok 22 - Empate de carga escolhe médico há mais tempo sem receber paciente
   ---
-  duration_ms: 0.107687
+  duration_ms: 0.117646
   type: 'test'
   ...
 # Subtest: Rejeita registro profissional duplicado ignorando maiúsculas/minúsculas
 ok 23 - Rejeita registro profissional duplicado ignorando maiúsculas/minúsculas
   ---
-  duration_ms: 0.109368
+  duration_ms: 0.116046
   type: 'test'
   ...
 # Subtest: Busca por ID e relatórios por médico retornam dados corretos
 ok 24 - Busca por ID e relatórios por médico retornam dados corretos
   ---
-  duration_ms: 0.186618
+  duration_ms: 0.204021
   type: 'test'
   ...
 # Subtest: Resumo separa estados de pacientes e médicos
 ok 25 - Resumo separa estados de pacientes e médicos
   ---
-  duration_ms: 0.55964
+  duration_ms: 0.282872
   type: 'test'
   ...
 # Subtest: Validador identifica estado consistente antes e depois do fluxo
 ok 26 - Validador identifica estado consistente antes e depois do fluxo
   ---
-  duration_ms: 1.496041
+  duration_ms: 1.305382
   type: 'test'
   ...
 # Subtest: Cancelamento de paciente aguardando não o remove do histórico cronológico
 ok 27 - Cancelamento de paciente aguardando não o remove do histórico cronológico
   ---
-  duration_ms: 0.127747
+  duration_ms: 0.133177
   type: 'test'
   ...
 # Subtest: Três médicos recebem pacientes simultâneos sem duplicar atribuições
 ok 28 - Três médicos recebem pacientes simultâneos sem duplicar atribuições
   ---
-  duration_ms: 0.737086
+  duration_ms: 0.47189
   type: 'test'
   ...
 # Subtest: Múltiplas reclassificações e cancelamento mantêm heap e cadastro consistentes
 ok 29 - Múltiplas reclassificações e cancelamento mantêm heap e cadastro consistentes
   ---
-  duration_ms: 0.765815
+  duration_ms: 0.412373
   type: 'test'
   ...
 # Subtest: Carga de muitos pacientes preserva prioridade e unicidade dos IDs
 ok 30 - Carga de muitos pacientes preserva prioridade e unicidade dos IDs
   ---
-  duration_ms: 9.647937
+  duration_ms: 29.76504
   type: 'test'
   ...
 # Subtest: Empate completo entre médicos escolhe o menor ID
 ok 31 - Empate completo entre médicos escolhe o menor ID
   ---
-  duration_ms: 0.177551
+  duration_ms: 0.174431
   type: 'test'
   ...
 # Subtest: Persistência restaura fila, consulta ativa e médico ocupado
 ok 32 - Persistência restaura fila, consulta ativa e médico ocupado
   ---
-  duration_ms: 1.737264
+  duration_ms: 0.87722
   type: 'test'
   ...
 # Subtest: Distribuição automática encaminha pacientes pela prioridade sempre que há médicos livres
 ok 33 - Distribuição automática encaminha pacientes pela prioridade sempre que há médicos livres
   ---
-  duration_ms: 0.212006
+  duration_ms: 0.216332
   type: 'test'
   ...
 # Subtest: Distribuição automática atende o próximo paciente quando um médico é liberado
 ok 34 - Distribuição automática atende o próximo paciente quando um médico é liberado
   ---
-  duration_ms: 0.54515
+  duration_ms: 0.214995
   type: 'test'
   ...
 # Subtest: Distribuição automática não remove paciente da fila se não houver médico disponível
 ok 35 - Distribuição automática não remove paciente da fila se não houver médico disponível
   ---
-  duration_ms: 0.125497
+  duration_ms: 0.111847
   type: 'test'
   ...
 # Subtest: Fluxo UPA: recepção registra sem risco e triagem coloca na fila
 ok 36 - Fluxo UPA: recepção registra sem risco e triagem coloca na fila
   ---
-  duration_ms: 0.119934
+  duration_ms: 0.121355
   type: 'test'
   ...
 # Subtest: Triagem não permite risco inválido nem classificar duas vezes
 ok 37 - Triagem não permite risco inválido nem classificar duas vezes
   ---
-  duration_ms: 0.863432
+  duration_ms: 0.253019
   type: 'test'
   ...
 # Subtest: Chamada informa consultório e confirma entrada para iniciar cronômetro
 ok 38 - Chamada informa consultório e confirma entrada para iniciar cronômetro
   ---
-  duration_ms: 0.221834
+  duration_ms: 0.264093
   type: 'test'
   ...
 # Subtest: Desfazer chamada antes da entrada devolve paciente à fila e libera consultório
 ok 39 - Desfazer chamada antes da entrada devolve paciente à fila e libera consultório
   ---
-  duration_ms: 0.358294
+  duration_ms: 0.236745
   type: 'test'
   ...
 # Subtest: Lista cronológica suporta chegada fora da ordem de cadastro
 ok 40 - Lista cronológica suporta chegada fora da ordem de cadastro
   ---
-  duration_ms: 0.697963
+  duration_ms: 0.1573
   type: 'test'
   ...
 # Subtest: Chamada reserva médico e impede conclusão antes da entrada
 ok 41 - Chamada reserva médico e impede conclusão antes da entrada
   ---
-  duration_ms: 0.450547
+  duration_ms: 0.316372
   type: 'test'
   ...
 1..41
@@ -256,4 +257,4 @@ ok 41 - Chamada reserva médico e impede conclusão antes da entrada
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 154.455854
+# duration_ms 155.352845

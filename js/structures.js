@@ -107,22 +107,22 @@ export class AVLTree {
     const target = this.nodesById.get(String(id));
     if (!target) return false;
     const targetValue = target.value;
-    const deleteNode = current => {
+    const deleteNode = (current, value) => {
       if (!current) return null;
-      const cmp = this.compare(targetValue, current.value);
-      if (cmp < 0) current.left = deleteNode(current.left);
-      else if (cmp > 0) current.right = deleteNode(current.right);
-      else if (current.value.id !== targetValue.id) current.right = deleteNode(current.right);
+      const cmp = this.compare(value, current.value);
+      if (cmp < 0) current.left = deleteNode(current.left, value);
+      else if (cmp > 0) current.right = deleteNode(current.right, value);
+      else if (current.value.id !== value.id) current.right = deleteNode(current.right, value);
       else {
         if (!current.left || !current.right) return current.left || current.right;
         const successor = this.minNode(current.right);
         current.value = successor.value;
         this.nodesById.set(String(successor.value.id), current);
-        current.right = deleteNode(current.right);
+        current.right = deleteNode(current.right, successor.value);
       }
       return this.rebalance(current);
     };
-    this.root = deleteNode(this.root);
+    this.root = deleteNode(this.root, targetValue);
     this.nodesById.delete(String(id));
     this.size--;
     return true;
