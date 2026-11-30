@@ -1,5 +1,19 @@
 # SIGAE WEB — Sistema Inteligente de Gerenciamento de Atendimentos de Emergência
 
+## Integrantes do grupo
+
+- Gabriel Luiz da Silva Custódio
+- Felipe Alves de Pinho Cruz
+- Vinicius Pimentel de Souza
+- Matheus Rodrigues da Silva Neves
+
+**Instituição:** Universidade de Vassouras  
+**Curso:** Engenharia de Software  
+**Disciplina:** Estrutura de Dados Avançados  
+**Professor:** Márcio Garrido
+
+**Sistema online:** https://sigae-sistema.github.io/
+
 Projeto acadêmico da disciplina **Estrutura de Dados Avançados — Engenharia de Software**. A aplicação simula cadastro, classificação de risco, fila prioritária e distribuição de pacientes entre médicos.
 
 > **Aviso:** o SIGAE é exclusivamente acadêmico. Use somente dados fictícios. Não é um sistema clínico e não deve ser usado em atendimentos reais, diagnóstico ou decisão médica.
