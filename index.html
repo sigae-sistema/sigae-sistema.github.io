@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SIGAE WEB - Simulação acadêmica de recepção, triagem e atendimento em UPA.">
+  <title>SIGAE WEB | Unidade de Pronto Atendimento</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">+</div><div><strong>SIGAE</strong><span>Unidade de Pronto Atendimento</span></div></div>
+    <nav aria-label="Navegação principal">
+      <button class="nav-link active" data-view="dashboard">▦ <span>Painel geral</span></button>
+      <button class="nav-link" data-view="reception">＋ <span>Recepção</span></button>
+      <button class="nav-link" data-view="patients">♡ <span>Pacientes</span></button>
+      <button class="nav-link" data-view="triage">✚ <span>Classificação de risco</span></button>
+      <button class="nav-link" data-view="queue">≋ <span>Fila de espera</span></button>
+      <button class="nav-link" data-view="calls">▣ <span>Painel de chamadas</span></button>
+      <button class="nav-link" data-view="rooms">⌂ <span>Consultórios</span></button>
+      <button class="nav-link" data-view="doctors">⚕ <span>Equipe médica</span></button>
+      <button class="nav-link" data-view="history">◷ <span>Histórico</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="status-dot"></span> Ambiente acadêmico<br><small>Dados fictícios · Não assistencial</small></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><p class="eyebrow">UNIDADE DE PRONTO ATENDIMENTO · SIMULAÇÃO</p><h1 id="page-title">Painel geral</h1></div><div class="topbar-right"><span class="system-pill"><span class="status-dot"></span> Sistema operacional</span><span id="current-date" class="date-label"></span></div></header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="welcome-row"><div><h2>Visão geral da unidade</h2><p>Acompanhe o percurso do paciente da recepção ao consultório.</p></div><button class="primary-button" data-go="reception">＋ Registrar chegada</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Na recepção / triagem</span><strong id="stat-reception">0</strong><span class="stat-foot">Aguardando classificação</span></article>
+        <article class="stat-card"><span class="stat-label">Aguardando consulta</span><strong id="stat-waiting">0</strong><span class="stat-foot">Classificados por risco</span></article>
+        <article class="stat-card"><span class="stat-label">Chamados / em consulta</span><strong id="stat-active">0</strong><span class="stat-foot">Ocupação dos consultórios</span></article>
+        <article class="stat-card"><span class="stat-label">Concluídos</span><strong id="stat-completed">0</strong><span class="stat-foot">Consultas finalizadas</span></article>
+        <article class="stat-card"><span class="stat-label">Médicos disponíveis</span><strong id="stat-doctors">0</strong><span class="stat-foot" id="stat-doctors-foot">0 cadastrados</span></article>
+        <article class="stat-card"><span class="stat-label">Médicos ocupados</span><strong id="stat-doctors-busy">0</strong><span class="stat-foot">Consultórios ocupados</span></article>
+        <article class="stat-card"><span class="stat-label">Cancelados</span><strong id="stat-cancelled">0</strong><span class="stat-foot">Registros preservados</span></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Próximos pacientes</h3><p>Prioridade clínica, chegada e ID</p></div><button class="text-button" data-go="queue">Ver fila →</button></div><div id="dashboard-queue" class="table-wrap"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Consultórios</h3><p>Ocupação em tempo real</p></div><button class="text-button" data-go="rooms">Ver consultórios →</button></div><div id="dashboard-rooms" class="compact-list"></div></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><h3>Movimentações recentes</h3><p>Registros da recepção, triagem e consultas</p></div><span class="live-indicator">ATUALIZAÇÃO AO VIVO</span></div><div id="recent-activity" class="activity-list"></div></article>
+      <div class="notice"><strong>Aviso:</strong> SIGAE WEB é uma simulação acadêmica com dados fictícios. Não deve ser utilizado para decisões clínicas ou atendimento real.</div>
+    </section>
+
+    <section class="view" id="view-reception">
+      <div class="section-intro"><div><h2>Recepção e registro de chegada</h2><p>Primeira etapa: registrar a chegada do paciente antes da classificação de risco.</p></div></div>
+      <article class="panel form-panel"><h3>Novo atendimento — recepção</h3><form id="reception-form" class="form-grid"><label>Nome completo<input name="name" required maxlength="80" placeholder="Nome fictício do paciente"></label><label>Documento / protocolo auxiliar<input name="notes" maxlength="100" placeholder="Opcional — não utilizar dados reais"></label><div class="full-field form-actions"><button class="primary-button" type="submit">Registrar chegada e enviar para triagem</button></div></form></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Aguardando classificação de risco</h3><p>Pacientes registrados pela recepção e ainda não triados</p></div><span class="counter" id="reception-count">0 aguardando</span></div><div id="reception-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-patients">
+      <div class="section-intro"><div><h2>Cadastro geral de pacientes</h2><p>Consulte todos os registros por ordem de chegada e pesquise pelo protocolo ou nome.</p></div></div>
+      <article class="panel"><div class="panel-heading"><div><h3>Todos os pacientes</h3><p>Lista cronológica, incluindo pacientes na recepção, triagem, fila e atendimentos finalizados.</p></div><input id="patient-search" class="search-input" placeholder="Buscar por ID ou nome"></div><div id="patients-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-triage">
+      <div class="section-intro"><div><h2>Classificação de risco</h2><p>Segunda etapa: profissional de triagem atribui o nível didático de prioridade.</p></div></div>
+      <div class="risk-guide"><span class="risk risk-1">1 · Emergência</span><span class="risk risk-2">2 · Muito urgente</span><span class="risk risk-3">3 · Urgente</span><span class="risk risk-4">4 · Pouco urgente</span><span class="risk risk-5">5 · Não urgente</span></div>
+      <article class="panel"><div class="panel-heading"><div><h3>Pacientes aguardando triagem</h3><p>Após classificar, o paciente entra automaticamente na fila médica.</p></div></div><div id="triage-table" class="table-wrap"></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Reclassificação</h3><p>Somente pacientes que ainda aguardam consulta podem ter o risco atualizado.</p></div></div><div id="reclassify-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-queue">
+      <div class="section-intro"><div><h2>Fila de espera médica</h2><p>Pacientes já classificados, ordenados pela prioridade clínica.</p></div></div>
+      <div class="rule-banner"><strong>Regra de chamada:</strong> risco 1 antes do 2, 3, 4 e 5; em empate, menor horário de chegada e depois menor ID. A chamada é iniciada pelo operador; o sistema seleciona automaticamente o paciente e o médico disponível. O enunciado não define prazos clínicos em minutos.</div>
+      <article class="panel"><div class="panel-heading"><div><h3>Pacientes aguardando consulta</h3><p>Estrutura Heap Binário de Mínimo</p></div><div><span class="counter" id="queue-count">0 aguardando</span> <button class="primary-button" data-action="call-next">Chamar próximo paciente</button></div></div><div id="queue-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-calls">
+      <div class="section-intro"><div><h2>Painel de chamadas</h2><p>Chamada do paciente com indicação do consultório e profissional responsável.</p></div><span class="live-indicator">TEMPO REAL</span></div>
+      <div id="call-highlight" class="call-highlight"><span>AGUARDANDO CHAMADAS</span><strong>Nenhum paciente chamado</strong><small>Quando houver consultório disponível, o próximo paciente prioritário aparecerá aqui.</small></div>
+      <article class="panel"><div class="panel-heading"><div><h3>Chamadas aguardando entrada no consultório</h3><p>Confirme a entrada ou desfaça a chamada caso o paciente não compareça.</p></div></div><div id="calls-table" class="table-wrap"></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Histórico de chamadas recentes</h3><p>Últimos encaminhamentos para consultórios.</p></div></div><div id="call-history-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-rooms">
+      <div class="section-intro"><div><h2>Consultórios médicos</h2><p>Visão operacional dos consultórios, médicos e pacientes em atendimento.</p></div></div>
+      <div id="rooms-grid" class="rooms-grid"></div>
+      <article class="panel"><div class="panel-heading"><div><h3>Atendimentos em andamento</h3><p>Confirme a entrada do paciente, conclua ou cancele o atendimento.</p></div></div><div id="active-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-doctors">
+      <div class="section-intro"><div><h2>Equipe médica e consultórios</h2><p>Cadastre médicos fictícios e associe cada profissional a um consultório.</p></div></div>
+      <article class="panel form-panel"><h3>Novo médico clínico</h3><form id="doctor-form" class="form-grid"><label>Nome completo<input name="name" required maxlength="80" placeholder="Nome fictício do médico"></label><label>Registro profissional fictício<input name="license" required maxlength="30" placeholder="Ex.: CRM-FICT-001"></label><label>Consultório<input name="room" maxlength="40" placeholder="Ex.: Consultório 01"></label><div class="full-field form-actions"><button class="primary-button" type="submit">Cadastrar médico</button></div></form></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Médicos cadastrados</h3><p>Distribuição pelo menor número de consultas concluídas.</p></div></div><div id="doctors-table" class="table-wrap"></div></article>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="section-intro"><div><h2>Histórico de atendimentos</h2><p>Consulte atendimentos concluídos e cancelados, inclusive por médico.</p></div></div>
+      <article class="panel"><h3>Exportar relatórios</h3><p>Arquivos CSV compatíveis com Excel (todos os registros locais, sem aplicar filtros).</p><div class="form-actions"><button class="primary-button" id="export-patients">Pacientes</button> <button class="primary-button" id="export-consultations">Atendimentos</button> <button class="primary-button" id="export-doctors">Resumo por médico</button></div></article>
+      <article class="panel"><div class="panel-heading history-controls"><div><h3>Registro de consultas</h3><p>Busca por paciente, médico, período e situação.</p></div><input id="history-search" class="search-input" placeholder="Buscar ID ou nome"><select id="history-doctor-filter" class="search-input"><option value="">Todos os médicos</option></select><select id="history-status-filter" class="search-input"><option value="">Todas as situações</option><option value="CONCLUÍDO">Concluídos</option><option value="CANCELADO">Cancelados</option></select><input id="history-date-filter" class="search-input" type="date" aria-label="Filtrar por data"></div><div id="history-table" class="table-wrap"></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Resumo por médico</h3><p>Consultas concluídas, canceladas e total registrado.</p></div></div><div id="doctor-stats-table" class="table-wrap"></div></article>
+    </section>
+    <footer>SIGAE WEB · Trabalho acadêmico · Estrutura de Dados Avançados</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>

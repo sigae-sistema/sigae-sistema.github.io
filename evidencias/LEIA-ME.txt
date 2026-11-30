@@ -1,0 +1,9 @@
+EVIDÊNCIA DE TESTES DO SIGAE WEB
+
+O arquivo resultado-testes.txt contém a saída integral gerada por `npm test` na versão entregue.
+Para reproduzir a evidência:
+1. Abra um terminal na pasta raiz SIGAE-WEB.
+2. Execute `npm test`.
+3. Confirme que todos os testes aparecem como `ok` e que o resumo informa 0 falhas.
+
+Para a apresentação, recomenda-se também tirar uma captura de tela do terminal executando o comando no computador da equipe.
